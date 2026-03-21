@@ -7,6 +7,7 @@ This module is designed for developers who need extreme performance and modern d
 ### 📖 Navigation
 - **[[Home]]**
 - **[[Quick Start & Installation|Installation]]**
+- **[[Features & Design Overview|Features-Overview]]**
 - **[[Asynchronous Querying Guide|Async-Queries]]**
 - **[[Working with JSONB|JSONB-Usage]]**
 - **[[Full API Reference|API-Reference]]**
