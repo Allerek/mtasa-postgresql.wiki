@@ -15,25 +15,27 @@ Getting started with our **Monolith** module is easier than ever. 🦁🛡️�
 
 ---
 
-### 🏛️ 2. First Connection (DSN String)
+### 🏛️ 2. Connecting to Database
 
-The module uses a standard "Connection String" (DSN) to reach the database.
+The module supports two ways to connect. Pick your favorite! 🤜🦁🤛
 
-**Basic Setup:**
+#### A. The Professional Table way (Recommended)
+This is clean, readable, and very Lua-centric.
 ```lua
-local connection = pgConnect("host=localhost dbname=mta_db user=player password=top_secret")
-if connection then
-    outputDebugString("PostgreSQL is online! 🚀")
-end
+local connection = pgConnect({
+    host = "localhost",
+    dbname = "mta_db",
+    user = "username",
+    password = "top_secret",
+    port = 5432
+})
 ```
 
-**Common Parameters:**
-- `host`: Database server IP or domain.
-- `port`: Default is 5432.
-- `dbname`: Your database name.
-- `user`: Database username.
-- `password`: Database password.
-- `sslmode`: `require` (if you need encryption).
+#### B. The Classic DSN String
+Standard PostgreSQL connection string.
+```lua
+local connection = pgConnect("host=localhost dbname=mta_db user=username password=top_secret")
+```
 
 ---
 
@@ -42,4 +44,4 @@ end
 Each release comes with a **`test-resource`** folder. 
 1.  Put it in your `resources/` directory.
 2.  Run `/start test-resource`.
-3.  Check the server log to see the asychronous magic happen! 🛡️
+3.  Check the server log to see the asynchronous magic happen! 🛡️
