@@ -1,19 +1,19 @@
 # 📚 Full API Reference - Version 0.1.0a
 
 ### 🛡️ Connection API
-- **`pgConnect(dsn_string)`**: Establish a new connection. 
-  - Returns `connection_pointer` (userdata).
+- **`pgConnect(config)`**: Establish a new connection. 🔗
+  - **`config`**: Can be a **DSN string** OR a **Lua Table**.
+  - Possible Table Keys: `host`, `port`, `user`, `password`, `dbname`, `options`, `schema`. 
+  - Returns `connection` (userdata) or `false` on failure.
 - **`pgClose(connection)`**: Disconnect from the database. 🔌
 
 ### ⚡️ Querying API (Asynchronous)
-- **`pgQuery(connection, sql [, params...], callback)`**: Execute SELECT query in the worker thread.
-  - `callback(result)`: `result` is a Lua table (result set).
-- **`pgExec(connection, sql [, params...])`**: Execute DML commands (INSERT, UPDATE, DELETE).
-  - No callback required.
-- **`pgFetchOne(connection, sql [, params...], callback)`**: Fetch a single row.
-  - `callback(row)`: `row` is a single Lua table (row mapping).
-- **`pgFetchValue(connection, sql [, params...], callback)`**: Fetch a single value (e.g., `COUNT(*)`).
-  - `callback(value)`: `value` is the first column of the first row.
+- **`pgQuery(connection, sql [, params...], callback)`**: Execute SELECT query.
+  - `callback(result)`: `result` is a Lua table (all rows).
+- **`pgExec(connection, sql [, params...])`**: Execute DML (INSERT, UPDATE, DELETE).
+- **`pgFetchOne(connection, sql [, params...], callback)`**: Fetch a single row mapping.
+  - `callback(row)`: `row` is a single Lua table.
+- **`pgFetchValue(connection, sql [, params...], callback)`**: Fetch a single scalar value.
 
 ### 🐘 Data Types & Mapping
 
