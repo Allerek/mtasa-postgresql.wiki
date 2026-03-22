@@ -1,4 +1,4 @@
-# 📚 Full API Reference - Version 0.1.0a
+# 📚 Full API Reference - Version 0.2.0a
 
 ### 🛡️ Connection API
 - **`pgConnect(config)`**: Establish a new connection. 🔗
@@ -8,12 +8,17 @@
 - **`pgClose(connection)`**: Disconnect from the database. 🔌
 
 ### ⚡️ Querying API (Asynchronous)
-- **`pgQuery(connection, sql [, params...], callback)`**: Execute SELECT query.
+- **`pgQuery(connection, sql [, params...], callback)`** / **`connection:query(...)`**: Execute SELECT query.
   - `callback(result)`: `result` is a Lua table (all rows).
-- **`pgExec(connection, sql [, params...])`**: Execute DML (INSERT, UPDATE, DELETE).
-- **`pgFetchOne(connection, sql [, params...], callback)`**: Fetch a single row mapping.
+- **`pgExec(connection, sql [, params...])`** / **`connection:exec(...)`**: Execute DML (INSERT, UPDATE, DELETE).
+- **`pgFetchOne(connection, sql [, params...], callback)`** / **`connection:fetchOne(...)`**: Fetch a single row mapping.
   - `callback(row)`: `row` is a single Lua table.
-- **`pgFetchValue(connection, sql [, params...], callback)`**: Fetch a single scalar value.
+- **`pgFetchValue(connection, sql [, params...], callback)`** / **`connection:fetchValue(...)`**: Fetch a single scalar value.
+
+### Transaction API
+- **`pgBegin(connection)`** / **`connection:begin_tx()`**: Start transaction.
+- **`pgCommit(connection)`** / **`connection:commit()`**: Commit transaction.
+- **`pgRollback(connection)`** / **`connection:rollback()`**: Rollback transaction.
 
 ### 🐘 Data Types & Mapping
 
