@@ -2,38 +2,44 @@
 
 ### 🦁 Heart of the Module: All database queries run in the background. 🛡️🏹
 
-#### ⚡️ 1. pgQuery: Simple Query with Callback
+#### 1. pgQuery / connection:query: Simple Query with Callback
 This is used for **SELECT** statements that return data.
 
 ```lua
--- Simple query with one parameter ($1)
+-- Procedural
 pgQuery(connection, "SELECT name, level FROM players WHERE id > $1", 10, function(result)
-    if result then
-        for i, row in ipairs(result) do
-            outputChatBox("Found Player: " .. tostring(row.name) .. " (Level: " .. tostring(row.level) .. ")")
-        end
-    else
-        outputDebugString("Query error or no rows found.")
-    end
+    -- ...
+end)
+
+-- OOP Syntax
+connection:query("SELECT name, level FROM players WHERE id > $1", 10, function(result)
+    -- ...
 end)
 ```
 
-#### 🛡️ 2. pgExec: Execute Commands (DML)
+#### 2. pgExec / connection:exec: Execute Commands (DML)
 Used for **INSERT, UPDATE, DELETE** where you don't need a result set.
 
 ```lua
--- Insert new player record
+-- Procedural
 pgExec(connection, "INSERT INTO players (name, level) VALUES ($1, $2)", "Allerek", 100)
+
+-- OOP Syntax
+connection:exec("INSERT INTO players (name, level) VALUES ($1, $2)", "Allerek", 100)
 ```
 
-#### 🐘 3. pgFetchOne: Get a Single Record
+#### 3. pgFetchOne / connection:fetchOne: Get a Single Record
 Handy shortcut for fetching one row (like a single user's data).
 
 ```lua
+-- Procedural
 pgFetchOne(connection, "SELECT * FROM players WHERE id=$1", 1, function(row)
-    if row then
-        outputChatBox("Loaded " .. row.name)
-    end
+    if row then print(row.name) end
+end)
+
+-- OOP Syntax
+connection:fetchOne("SELECT * FROM players WHERE id=$1", 1, function(row)
+    if row then print(row.name) end
 end)
 ```
 
