@@ -1,28 +1,28 @@
-# 🚀 Quick Start & Installation Guide
+# Quick Start & Installation Guide
 
-Getting started with our **Monolith** module is easier than ever. 🦁🛡️💎
+Getting started with the module is straightforward.
 
-### 🛡️ 1. Installation
+### 1. Installation
 
-1.  **Download it**: Go to the **[Releases](https://github.com/Allerek/mtasa-postgresql/releases)** tab and grab the latest `mta_pgsql_win64.dll`.
-2.  **Rename & Move**: Rename it back to **`mta_pgsql.dll`** (for server recognition) and put it in:
+1.  **Download**: Navigate to the **[Releases](https://github.com/Allerek/mtasa-postgresql/releases)** tab and download the latest `mta_pgsql_win64.dll`.
+2.  **Rename & Move**: Ensure it's named **`mta_pgsql.dll`** (to assist with uniform server recognition) and place the module in your server modules folder:
     `[SERVER_ROOT]/x64/modules/mta_pgsql.dll`
-3.  **Configure**: Open your `mtaserver.conf` and add:
+3.  **Configure**: Open your `mtaserver.conf` and declare the module:
     ```xml
     <module src="mta_pgsql.dll" />
     ```
-4.  **No more DLLs**: You don't need any external OpenSSL/PostgreSQL libraries in the server root! 🐘✨
+4.  **No Extraneous Files**: No external OpenSSL or PostgreSQL libraries are required in the server root. Everything is bundled together inherently.
 
 ---
 
-### 🏛️ 2. Connecting to Database
+### 2. Connecting to Database
 
-The module supports two ways to connect. Pick your favorite! 🤜🦁🤛
+The module supports two types of connection setups. Choose the one that best fits your project infrastructure. Both will return a native OOP connection Userdata pointer allowing subsequent access via `db:query()`.
 
-#### A. The Professional Table way (Recommended)
-This is clean, readable, and very Lua-centric.
+#### A. Using a Configuration Table (Recommended)
+This approach guarantees clear, readable parameters.
 ```lua
-local connection = pgConnect({
+local db = pgConnect({
     host = "localhost",
     dbname = "mta_db",
     user = "username",
@@ -31,17 +31,17 @@ local connection = pgConnect({
 })
 ```
 
-#### B. The Classic DSN String
-Standard PostgreSQL connection string.
+#### B. Conventional DSN String
+If your environment maintains databases with a single PostgreSQL connection string format natively:
 ```lua
-local connection = pgConnect("host=localhost dbname=mta_db user=username password=top_secret")
+local db = pgConnect("host=localhost dbname=mta_db user=username password=top_secret")
 ```
 
 ---
 
-### 🏹 3. Testing with `test-resource`
+### 3. Verification using `test-resource`
 
-Each release comes with a **`test-resource`** folder. 
+Every build provides an open-source **`test-resource`** folder showcasing procedural alongside object-oriented database implementations. 
 1.  Put it in your `resources/` directory.
-2.  Run `/start test-resource`.
-3.  Check the server log to see the asynchronous magic happen! 🛡️
+2.  Run `start test-resource` inside the MTA Console.
+3.  Check the server output log to verify sequence execution and view live metrics in your terminal.
